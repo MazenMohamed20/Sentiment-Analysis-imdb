@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/16-repo-sentiment-imdb.png" alt="sentiment-imdb" width="100%">
+  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/33-repo-sentiment-imdb.png" alt="sentiment-imdb" width="100%">
 </p>
 
 # Sentiment Analysis on IMDB Reviews
@@ -58,4 +58,5 @@ The first run downloads the dataset. Training takes a couple of minutes on a lap
 ## Author
 
 Mazen Mohamed Fayez, [@MazenMohamed20](https://github.com/MazenMohamed20)
+
 
