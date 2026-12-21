@@ -1,62 +1,89 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/33-repo-sentiment-imdb.png" alt="sentiment-imdb" width="100%">
-</p>
+# 🎬 Sentiment Analysis — IMDB Movie Reviews
 
-# Sentiment Analysis on IMDB Reviews
+A machine learning model that classifies movie reviews as **Positive** or **Negative** using NLP techniques.
 
-Classify movie reviews as positive or negative with TF-IDF features and logistic regression.
+---
 
-A compact, classic NLP baseline. It trains on the 25,000 labelled training reviews of the IMDB dataset and evaluates on the 25,000 test reviews.
+## 📊 Results
 
-## How it works
+| Metric | Score |
+|--------|-------|
+| Accuracy | about 90%, and the script prints the exact figure for its own run |
+| Dataset | IMDB (50,000 reviews) |
+| Model | Logistic Regression |
 
-```
-review text -> TF-IDF (10,000 features, unigrams + bigrams) -> logistic regression -> positive / negative
-```
+---
 
-`app.py` runs the whole pipeline in order:
+## 🛠️ Tech Stack
 
-1. Loads the IMDB dataset from Hugging Face `datasets`.
-2. Fits a `TfidfVectorizer` (max 10,000 features, English stop words removed, 1-2 grams, `min_df=5`).
-3. Trains `LogisticRegression` (`max_iter=1000`).
-4. Prints accuracy and a classification report, and saves a confusion matrix plot.
-5. Prints the 15 most positive and 15 most negative words by model coefficient.
-6. Defines `predict_sentiment(text)`, which prints a label and confidence, and runs it on five sample sentences.
+- **Python 3.x**
+- **scikit-learn** — Model & TF-IDF
+- **HuggingFace Datasets** — IMDB Data
+- **Matplotlib** — Visualization
 
-## Results
+---
 
-The repository's description reports about 90% test accuracy, from the author's run. The script prints the exact accuracy and per-class precision and recall when you run it, and nothing in the repository stores a result file, so the figure is not independently recorded here.
+## 🚀 How to Run
 
-## Stack
-
-Python, scikit-learn, Hugging Face `datasets`, matplotlib, NumPy.
-
-## Repository layout
-
-```
-app.py              the full pipeline
-requirements.txt    dependency names (with inline notes)
-```
-
-## Run it locally
-
-```bash
+**1. Clone the repo**
+\`\`\`bash
 git clone https://github.com/MazenMohamed20/Sentiment-Analysis-imdb.git
-cd Sentiment-Analysis-imdb
-pip install scikit-learn datasets matplotlib numpy
+cd sentiment-analysis-imdb
+\`\`\`
+
+**2. Install dependencies**
+\`\`\`bash
+pip install -r requirements.txt
+\`\`\`
+
+**3. Run the model**
+\`\`\`bash
 python app.py
-```
+\`\`\`
 
-The first run downloads the dataset. Training takes a couple of minutes on a laptop. Install the packages by name as shown: `requirements.txt` has explanatory arrows after each name, which `pip install -r` cannot parse.
+---
 
-## Limitations
+## 🔍 How It Works
 
-- Bag-of-words baseline. It cannot handle sarcasm or mixed reviews well; the script's own test sentences include a mixed one for that reason.
-- No saved model, no CLI, no web demo. It is a training script with a built-in prediction function.
-- English reviews only.
+\`\`\`
+Raw Text → TF-IDF Vectorizer → Logistic Regression → Positive / Negative
+\`\`\`
 
-## Author
+1. **TF-IDF** converts text into numerical features
+2. **Logistic Regression** learns patterns from 25,000 training reviews
+3. Model predicts sentiment on 25,000 unseen test reviews
 
-Mazen Mohamed Fayez, [@MazenMohamed20](https://github.com/MazenMohamed20)
+---
 
+## 📁 Project Structure
 
+\`\`\`
+sentiment-analysis-imdb/
+│
+├── app.py # Main model code
+├── requirements.txt # Dependencies
+└── README.md # You are here
+\`\`\`
+
+---
+
+## 💬 Example Predictions
+
+\`\`\`python
+predict_sentiment("This movie was absolutely fantastic!")
+# 😊 Positive, with the confidence the model gives for that text
+
+predict_sentiment("Terrible movie, complete waste of time.")
+# 😞 Negative, with the confidence the model gives for that text
+\`\`\`
+
+---
+
+## 👤 Author
+
+Made by **Mazen Mohamed Fayez**
+- GitHub: [@MazenMohamed20](https://github.com/MazenMohamed20)
+
+---
+
+⭐ If you found this useful, give it a star!

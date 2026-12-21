@@ -1,4 +1,6 @@
-scikit-learn  ← TfidfVectorizer + LogisticRegression
-datasets      ← load_dataset("imdb")
-matplotlib    ← plotting the Confusion Matrix
-numpy         ← mathematical operations
+# Sentiment Analysis on IMDB
+# install with: pip install -r requirements.txt
+datasets
+matplotlib
+numpy
+scikit-learn
